@@ -229,4 +229,30 @@ mod tests {
         assert_eq!(restored.score,prev);
         assert!(!restored.apply(Action::Point{player:2}));
     }
+    #[tokio::test]
+    async fn only_authorized_current_commands_change_the_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("match.json");
+        let app = Arc::new(App {
+            board: Mutex::new(Board::default()), file: file.clone(),
+            key: "test".into(), links: vec![],
+        });
+        let request = || Json(serde_json::from_str::<Command>(
+            r#"{"revision":0,"action":"point","player":1}"#
+        ).unwrap());
+        let mut headers = HeaderMap::new();
+        let result = command(State(app.clone()),headers.clone(),request()).await;
+        assert_eq!(result.unwrap_err(),StatusCode::FORBIDDEN);
+        assert!(!file.exists());
+        headers.insert("x-referee","test".parse().unwrap());
+        let (a,b) = tokio::join!(
+            command(State(app.clone()),headers.clone(),request()),
+            command(State(app.clone()),headers.clone(),request())
+        );
+        assert_eq!(usize::from(a.is_ok()) + usize::from(b.is_ok()),1);
+        assert_eq!(a.err().or(b.err()),Some(StatusCode::CONFLICT));
+        let saved: Board = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+        assert_eq!(saved.score.points,[0,1]);
+        assert_eq!(saved.revision,1);
+    }
 }

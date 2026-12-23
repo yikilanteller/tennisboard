@@ -34,7 +34,7 @@ function language(){
  $('lang').textContent=en?'TR':'EN';
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  sides.forEach(i=>$('p'+i).previousElementSibling.textContent=t('player')+' '+(i+1));
- if(board) render(board);
+ if(board){const prev=online;render(board);connection(prev)}
 }
 function message(k){
  const el=$('message');
@@ -42,7 +42,7 @@ function message(k){
  el.textContent=t(k);el.hidden=false;clearTimeout(messageTime);
  messageTime=setTimeout(()=>el.hidden=true,4500);
 }
-function status(ok){
+function connection(ok){
  online=ok;document.body.classList.toggle('off',!ok);
  $('status').textContent=t(ok?'live':'offline');
 }
@@ -51,7 +51,7 @@ function change(el,value){
  el.textContent=value;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
 }
 function render(b){
- board=b;status(true);
+ board=b;connection(true);
  const s=b.score, winner=s.sets.indexOf(2);
  $('title').textContent=b.title;$('court').textContent=b.court;
  $('format').textContent=(s.no_ad?'No-Ad':t('ad'))+' · '+(b.target?'TB '+b.target:s.deciding_tb?'MTB 10':t('normal'));
@@ -72,9 +72,9 @@ async function get(path){
  if(!res.ok)throw Error(res.status);
  return res.json();
 }
-async function update(b){
+async function update(b,expected=writes){
  if(b.branding!==brand || board && b.revision<board.revision){
-  images=await get('logos');brand=b.branding;
+  const latest=await get('logos');if(expected!==writes)return;images=latest;brand=b.branding;
   ['club','sponsor'].forEach((id,i)=>{
    $(id).hidden=!images[i];if(images[i])$(id).src=images[i];else $(id).removeAttribute('src');
   });
@@ -88,7 +88,7 @@ async function poll(){
   try{
    const b=await get('state');
    if(!busy && epoch===writes)await update(b);
-  }catch{status(false)}
+  }catch{connection(false)}
   finally{pending=false}
  }
  setTimeout(poll,online?350:1200);
@@ -105,7 +105,7 @@ async function send(cmd,version=board?.revision){
    await update(await get('state'));return;
   }
   await update(await res.json());$('dialog').close();
- }catch{status(false);message('error')}
+ }catch{connection(false);message('error')}
  finally{busy=false}
 }
 function openPanel(k){
@@ -178,5 +178,9 @@ $('undo').onclick=()=>send({action:'undo'});
 document.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>send({action:'timer',seconds:Number(el.dataset.s)}));
 document.querySelectorAll('[data-label]').forEach(el=>el.onclick=()=>send({action:'flash',label:el.dataset.label}));
 language();
-if(key)get('panel').then(()=>document.body.classList.add('ref')).catch(()=>message('denied'));
+async function connectPanel(){
+ try{await get('panel');document.body.classList.add('ref')}
+ catch(err){if(err.message==='403')message('denied');else setTimeout(connectPanel,1500)}
+}
+if(key)connectPanel();
 poll();
