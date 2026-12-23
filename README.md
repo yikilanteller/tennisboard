@@ -1,65 +1,21 @@
-# Skor Tabela (Tennis Scoreboard)
+# Tennisboard 2.0.0 · Windows x64
 
-🇬🇧 **English** | [🇹🇷 Türkçe için aşağıya kaydırın (Scroll down for Turkish)](#türkçe)
+[Windows sürümleri](https://github.com/yikilanteller/tennisboard/releases)
 
-An entirely offline desktop tennis scoreboard application with TV-broadcast quality animations, which can be controlled via a mobile device over the local network.
+Windows'ta Rust ve MSVC C++ araçları kuruluysa build.cmd dosyasını çalıştırın. Testler geçerse hedef dosya target\release\tennisboard.exe olur. Hazır derleme varsa GitHub Actions → Tennisboard Windows → başarılı çalıştırma → Tennisboard-Windows-x64 arşivini açın. tennisboard.exe dosyasını çalıştırın. Konsol açık kalmalıdır. Başlangıçta hakem paneli varsayılan tarayıcıda açılır. Açılmazsa konsoldaki Hakem bağlantısını kullanın.
 
-### 📸 Screenshots (Ekran Görüntüleri)
+1. **Yeni maç** ile isimleri, turnuvayı, kortu, ilk servisi ve formatı seçin. İki set alan kazanır. Varsayılan format avantajlıdır. İsteğe bağlı No-Ad ve son set yerine 10 puanlık maç tie-break'i kullanılabilir.
+2. **Seyirci** sayfasını ikinci ekrana taşıyıp ⛶ ile büyütün. Aynı ağdaki seyirciler http://BILGISAYAR-IP:3030/ adresini açabilir.
+3. **Telefon** bölümündeki doğru ağın QR kodunu yalnızca hakemle paylaşın. Bilgisayar ve telefon aynı özel ağda olmalıdır. Güvenlik duvarında yalnızca güvenilen özel ağa izin verin. Yerel HTTP şifresizdir. İnternete port açmayın. Yeniden başlatınca yeni kodu okutun.
+4. Servisteki oyuncu yeşil noktayla gösterilir. **Düzelt** servisi değiştirir veya mevcut puanları temizleyip oyun ekler. **Geri al** en son puan, servis veya oyun işlemini set sınırında bile geri getirir. **Düzenle** skoru korur. Yeni maç onaylandığında eski geçmiş silinir.
+5. Windows'ta son maç ve en çok 512 işlem %LOCALAPPDATA%\Tennisboard\match.json içinde tutulur. Uygulama kapalıyken yedeklenebilir. Eski Electron uygulamasından veri aktarımı yoktur. Tek maç desteklenir.
 
-| Desktop Control Panel | Mobile Umpire Panel | Projection Screen |
-|:---:|:---:|:---:|
-| <img src="screenshots/desktop-panel.png" width="100%"> | <img src="screenshots/mobile.png" width="100%"> | <img src="screenshots/projection-screen.png" width="100%"> |
+## Geliştirme
 
-## 🇬🇧 English
+Rust stable ve Windows MSVC C++ araçlarıyla proje kökünde cargo test ve cargo run --release çalıştırın. Arayüz derleme sırasında EXE içine gömülür. Çalışma anında internet, Node veya Electron gerekmez. Windows dışındaki sistemlerde kayıt çalışma dizinindeki Tennisboard klasöründedir.
 
-### Features
-* **Completely Offline:** Works on the computer's local network without needing an internet connection.
-* **Mobile Umpire Panel:** Easily manage the score, sets, and timers using your smartphone or tablet.
-* **Dual Screen / Projection Support:** Separate panels for the control board (umpire) and the projection screen (audience).
-* **Smart Score Management:** Automatic game calculation according to tennis rules (Advantage or No-Ad Sudden Death) and Tie-Break support.
-* **Visual Animations:** Professional, TV-broadcast style animations for critical moments like Set Point and Match Point.
-* **Customization:** Add club logos, sponsor logos, and tournament names (Logos are automatically compressed for fast transfer).
+Node 18+ ile node tests/panel.cjs komutu örnek sunucu ve DOM kullanarak paneli test eder. Bu adım uygulamayı çalıştırmak için gerekli değildir.
 
-### Technologies
-* **Electron.js:** Desktop app and window management.
-* **Node.js & Express:** Local web server.
-* **Socket.io:** Real-time data synchronization across desktop, projection, and mobile screens.
-* **HTML/CSS/JS:** Fully custom, sleek, and animated UI design.
+src/score.rs saf kural motorudur. src/main.rs hakem yetkisi, sürüm kontrolü, kayıt ve HTTP erişimini yönetir. web/ sadece görünüm ve komutları içerir. Ekranlar yaklaşık 350 ms aralıklarla durum alır. Sayaçlar sunucu saatine bağlıdır. Ağ kopunca eski komutlar otomatik tekrarlanmaz.
 
-### Installation & Usage (Ready-to-Use)
-You don't need any coding knowledge or installation to use this project.
-
-1. Click on the `dist-app` folder from the file list above.
-2. Click on the **`Skor Tabela 1.0.0.exe`** file, and on the page that opens, click the **"Download raw file"** button on the right side to download it to your computer.
-3. Double-click the `.exe` file you downloaded to launch the application instantly. (No internet required).
-
-*(Note: Developers can also clone the project and run it from the source code via `npm install` and `npm start`).*
-
----
-
-<h2 id="türkçe">🇹🇷 Türkçe</h2>
-
-Tamamen çevrimdışı (offline) çalışabilen, yerel ağ üzerinden mobil cihazlarla kontrol edilebilen, TV yayını kalitesinde animasyonlara sahip masaüstü tenis skorbord uygulaması.
-
-### Özellikler
-* **Tamamen Çevrimdışı (Offline):** İnternet bağlantısına ihtiyaç duymadan bilgisayarın kendi ağı üzerinden çalışır.
-* **Mobil Kontrol Paneli:** Telefonunuzu veya tabletinizi kullanarak skoru, setleri ve süreleri kolayca yönetin.
-* **Çift Ekran / Projeksiyon Desteği:** Yönetim paneli ayrı, izleyiciler için projeksiyon paneli ayrıdır.
-* **Akıllı Skor Yönetimi:** Tenis kurallarına (Avantajlı veya Karar Puanı) uygun otomatik oyun hesaplaması ve Tie-Break desteği.
-* **Görsel Animasyonlar:** Set Puanı ve Maç Puanı gibi kritik anlar için profesyonel, TV yayını tarzı animasyonlar.
-* **Özelleştirme:** Kulüp logoları, sponsor logoları ve turnuva ismini ekleme imkanı (Logolar otomatik sıkıştırılarak hızlı aktarım sağlanır).
-
-### Teknolojiler
-* **Electron.js:** Masaüstü uygulaması ve pencere yönetimi.
-* **Node.js & Express:** Yerel web sunucusu.
-* **Socket.io:** Masaüstü, projeksiyon ve mobil ekranlar arası gerçek zamanlı veri senkronizasyonu.
-* **HTML/CSS/JS:** Tamamen özel, şık ve animasyonlu arayüz tasarımı.
-
-### Kurulum ve Çalıştırma
-Bu projeyi kullanmak için herhangi bir kodlama bilginize veya kurulum yapmanıza gerek yoktur.
-
-1. Yukarıdaki dosya listesinden `dist-app` klasörüne tıklayın.
-2. İçerisindeki **`Skor Tabela 1.0.0.exe`** dosyasına tıklayın ve açılan sayfada sağ taraftaki **"Download raw file"** (İndir) butonuna basarak dosyayı bilgisayarınıza indirin.
-3. İndirdiğiniz `.exe` dosyasına çift tıklayarak uygulamayı anında başlatabilirsiniz. (İnternet gerekmez).
-
-*(Not: Geliştiriciler projeyi klonlayıp `npm install` ve `npm start` komutlarıyla kaynak kodları üzerinden de çalıştırabilirler).*
+Eski sürümden farklar: projeksiyon tarayıcı sekmesidir. Setler doğrudan elle değiştirilemez. Yanlış puanlar için geri alma kullanılır. Yayın öncesi gerçek çift ekran, telefon, güvenlik duvarı ve yeniden başlatma testi yapın.

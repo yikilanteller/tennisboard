@@ -1,5 +1,2 @@
-node_modules/
-dist-app/*
-!dist-app/Skor Tabela 1.0.0.exe
-.env
-*.log
+/target
+*.json

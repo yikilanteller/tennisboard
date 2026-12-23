@@ -179,7 +179,9 @@ fn pairing(url: String) -> Value {
 
 #[tokio::main]
 async fn main() -> io::Result<()> {
-    let listener = tokio::net::TcpListener::bind(SocketAddr::from(([0,0,0,0],3030))).await?;
+    let testing = std::env::var_os("TENNISBOARD_TEST").is_some();
+    let ip = if testing { [127,0,0,1] } else { [0,0,0,0] };
+    let listener = tokio::net::TcpListener::bind(SocketAddr::from((ip,3030))).await?;
     let dir = std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
         .unwrap_or(std::env::current_dir()?).join("Tennisboard");
     std::fs::create_dir_all(&dir)?;
@@ -208,7 +210,7 @@ async fn main() -> io::Result<()> {
         .route("/panel",get(panel)).route("/command",post(command))
         .layer(DefaultBodyLimit::max(1_000_000)).with_state(app);
     println!("Hakem / Referee: {home}\nSeyirci / Audience: http://127.0.0.1:3030/");
-    let _ = webbrowser::open(&home);
+    if !testing { let _ = webbrowser::open(&home); }
     axum::serve(listener,router).await
 }
 
