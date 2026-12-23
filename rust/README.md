@@ -1,6 +1,6 @@
 # Tennisboard 2 · Rust ön sürümü
 
-Windows'ta GitHub Actions → Tennisboard Windows → başarılı çalıştırma → Tennisboard-Windows-x64 arşivini açın. tennisboard.exe dosyasını çalıştırın. Konsol açık kalmalıdır. Başlangıçta hakem paneli varsayılan tarayıcıda açılır. Açılmazsa konsoldaki Hakem bağlantısını kullanın.
+Windows'ta Rust ve MSVC C++ araçları kuruluysa build.cmd dosyasını çalıştırın. Testler geçerse hedef dosya target\release\tennisboard.exe olur. Hazır derleme varsa GitHub Actions → Tennisboard Windows → başarılı çalıştırma → Tennisboard-Windows-x64 arşivini açın. tennisboard.exe dosyasını çalıştırın. Konsol açık kalmalıdır. Başlangıçta hakem paneli varsayılan tarayıcıda açılır. Açılmazsa konsoldaki Hakem bağlantısını kullanın.
 
 1. **Yeni maç** ile isimleri, turnuvayı, kortu, ilk servisi ve formatı seçin. İki set alan kazanır. Varsayılan format avantajlıdır. İsteğe bağlı No-Ad ve son set yerine 10 puanlık maç tie-break'i kullanılabilir.
 2. **Seyirci** sayfasını ikinci ekrana taşıyıp ⛶ ile büyütün. Aynı ağdaki seyirciler http://BILGISAYAR-IP:3030/ adresini açabilir.
@@ -11,6 +11,8 @@ Windows'ta GitHub Actions → Tennisboard Windows → başarılı çalıştırma
 ## Geliştirme
 
 Rust stable ve Windows MSVC C++ araçlarıyla rust dizininde cargo test ve cargo run --release çalıştırın. Arayüz derleme sırasında EXE içine gömülür. Çalışma anında internet, Node veya Electron gerekmez. Windows dışındaki sistemlerde kayıt çalışma dizinindeki Tennisboard klasöründedir.
+
+Node 18+ ile node tests/panel.cjs komutu örnek sunucu ve DOM kullanarak paneli test eder. Bu adım uygulamayı çalıştırmak için gerekli değildir.
 
 src/score.rs saf kural motorudur. src/main.rs hakem yetkisi, sürüm kontrolü, kayıt ve HTTP erişimini yönetir. web/ sadece görünüm ve komutları içerir. Ekranlar yaklaşık 350 ms aralıklarla durum alır. Sayaçlar sunucu saatine bağlıdır. Ağ kopunca eski komutlar otomatik tekrarlanmaz.
 
