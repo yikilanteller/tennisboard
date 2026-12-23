@@ -70,3 +70,22 @@ small,#status,.head,body:not(.ref) .head{font-size:10px;letter-spacing:0}
 .bar small{min-width:0}.clocks small{width:100%}.bar button{flex:auto}
 }
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
+/* The toolbar stays outside the scaled and clipped stage. */
+body.audience{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.audience header{flex-wrap:wrap;gap:12px 20px;flex:none}
+.audience nav{margin-left:auto}
+body.audience #stage{flex:1;min-height:0;width:100%;margin:0;overflow:hidden;display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%}
+#stage #scoreboard{min-width:0}
+.audience #scoreboard{width:94%;transform-origin:center;transform:scale(var(--scale,1))}
+#zoomBar{display:flex;flex:1 1 300px;align-items:center;justify-content:center;gap:12px;min-width:0}
+#zoomBar label{margin:0;font-size:14px;font-weight:600}
+#zoomBar output{min-width:4ch;font-variant-numeric:tabular-nums;text-align:right;color:var(--lime);font-weight:700}
+#zoomBar #zoom{flex:1;max-width:260px;min-width:48px;width:auto;margin:0;padding:0;accent-color:var(--lime);cursor:pointer;height:32px;touch-action:pan-y;border:0;background:none}
+#fit{padding:7px 12px;font-size:14px;white-space:nowrap}
+@media(max-width:850px){
+ #zoomBar{order:3;flex-basis:100%;gap:8px}
+ #zoomBar #zoom{max-width:none}
+ #zoomBar label,#zoomBar output,#fit{font-size:13px}
+ .audience header{padding:8px 3%;gap:5px}
+}
+@media(max-width:380px){#zoomBar label{position:absolute;clip-path:inset(100%)}}

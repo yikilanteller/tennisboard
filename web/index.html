@@ -4,10 +4,16 @@
 <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="33" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M2 17Q23 20 22 1M18 39Q17 20 38 23" fill="none" stroke="#102521" stroke-width="3"/></svg>Tennisboard</div>
+<div id="zoomBar" hidden>
+ <label for="zoom" data-t="zoom"></label>
+ <input type="range" id="zoom" min="50" max="150" step="1" value="100">
+ <output id="zoomValue" for="zoom">100%</output>
+ <button id="fit" data-t="fit"></button>
+</div>
 <nav><span id="status" role="status">…</span><button id="lang">EN</button><button id="full" aria-label="Fullscreen">⛶</button></nav></header>
-<main>
+<main id="stage">
 <div class="tools control"><button id="setup" data-t="setup"></button><button id="pair" data-t="pair"></button><a id="projection" href="/" target="_blank" rel="noopener" data-t="projection"></a></div>
-<section>
+<section id="scoreboard">
 <div class="event"><img id="club" hidden alt=""><div><small id="court"></small><h1 id="title"></h1></div><strong id="timer"></strong></div>
 <div class="grid head"><span id="format"></span><span data-t="sets"></span><span data-t="games"></span><span data-t="points"></span></div>
 <div id="rows" aria-live="polite"></div>

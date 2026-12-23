@@ -1,4 +1,4 @@
-# Tennisboard 2.0.0 · Windows x64
+# Tennisboard 2.1.0 · Windows x64
 
 [Windows sürümleri](https://github.com/yikilanteller/tennisboard/releases)
 
@@ -6,6 +6,7 @@ Windows'ta Rust ve MSVC C++ araçları kuruluysa build.cmd dosyasını çalışt
 
 1. **Yeni maç** ile isimleri, turnuvayı, kortu, ilk servisi ve formatı seçin. İki set alan kazanır. Varsayılan format avantajlıdır. İsteğe bağlı No-Ad ve son set yerine 10 puanlık maç tie-break'i kullanılabilir.
 2. **Seyirci** sayfasını ikinci ekrana taşıyıp ⛶ ile büyütün. Aynı ağdaki seyirciler http://BILGISAYAR-IP:3030/ adresini açabilir.
+   Seyirci ekranındaki **Boyut** çubuğu skoru merkezden ve oranı koruyarak %50–150 arasında ölçekler. **Ekrana sığdır** mevcut alana göre %100 boyuta döner. Daha yüksek değerler kenarları kırpabilir. Tarayıcı boyutu ekran çözünürlüğü ve varsa ekran konumuna göre hatırlar. Aynı bilgileri paylaşan ekranlar aynı ayarı kullanabilir.
 3. **Telefon** bölümündeki doğru ağın QR kodunu yalnızca hakemle paylaşın. Bilgisayar ve telefon aynı özel ağda olmalıdır. Güvenlik duvarında yalnızca güvenilen özel ağa izin verin. Yerel HTTP şifresizdir. İnternete port açmayın. Yeniden başlatınca yeni kodu okutun.
 4. Servisteki oyuncu yeşil noktayla gösterilir. **Düzelt** servisi değiştirir veya mevcut puanları temizleyip oyun ekler. **Geri al** en son puan, servis veya oyun işlemini set sınırında bile geri getirir. **Düzenle** skoru korur. Yeni maç onaylandığında eski geçmiş silinir.
 5. Windows'ta son maç ve en çok 512 işlem %LOCALAPPDATA%\Tennisboard\match.json içinde tutulur. Uygulama kapalıyken yedeklenebilir. Eski Electron uygulamasından veri aktarımı yoktur. Tek maç desteklenir.

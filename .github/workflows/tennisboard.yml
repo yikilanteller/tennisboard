@@ -13,6 +13,8 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/panel.cjs
+      - run: npm install --no-save --ignore-scripts --no-package-lock playwright-core@1.55.0
+      - run: node tests/zoom.cjs
       - run: cargo test
       - run: cargo build --locked --release
       - run: node tests/smoke.cjs
@@ -44,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          if gh release view v2.0.0 >/dev/null 2>&1; then exit 0; fi
+          if gh release view v2.1.0 >/dev/null 2>&1; then exit 0; fi
           sha256sum -c SHA256SUMS.txt
-          zip -q Tennisboard-2.0.0-Windows-x64.zip tennisboard.exe README.md SHA256SUMS.txt Cargo.lock
-          gh release create v2.0.0 --target "$GITHUB_SHA" --title "Tennisboard 2.0.0 · Windows x64" --notes "Windows 10/11 x64. ZIP dosyasını açıp tennisboard.exe dosyasını çalıştırın. Hakem ekranı tarayıcıda açılır. Yalnızca güvenilir yerel ağlarda kullanın." Tennisboard-2.0.0-Windows-x64.zip tennisboard.exe SHA256SUMS.txt
+          zip -q Tennisboard-2.1.0-Windows-x64.zip tennisboard.exe README.md SHA256SUMS.txt Cargo.lock
+          gh release create v2.1.0 --target "$GITHUB_SHA" --title "Tennisboard 2.1.0 · Windows x64" --notes "Seyirci ekranında oranı koruyan boyut çubuğu ve Ekrana sığdır seçeneği. Windows 10/11 x64. ZIP dosyasını açıp tennisboard.exe dosyasını çalıştırın. Hakem ekranı tarayıcıda açılır. Yalnızca güvenilir yerel ağlarda kullanın." Tennisboard-2.1.0-Windows-x64.zip tennisboard.exe SHA256SUMS.txt

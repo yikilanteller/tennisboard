@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const words = {
+ zoom:'Boyut|Size', fit:'Ekrana sığdır|Fit screen',
  setup:'Düzenle|Edit', pair:'Telefon|Pair phone', projection:'Seyirci ↗|Audience ↗',
  sets:'Set|Sets', games:'Oyun|Games', points:'Puan|Points', undo:'↶ Geri al|↶ Undo',
  correct:'Düzelt|Adjust', new:'Yeni maç|New match', clock:'Sayaç|Clock', stop:'Durdur|Stop',
@@ -182,5 +183,44 @@ async function connectPanel(){
  try{await get('panel');document.body.classList.add('ref')}
  catch(err){if(err.message==='403')message('denied');else setTimeout(connectPanel,1500)}
 }
-if(key)connectPanel();
+function setupAudience(){
+ const stage=$('stage'), boardEl=$('scoreboard'), slider=$('zoom');
+ document.body.classList.add('audience');
+ $('zoomBar').hidden=false;
+ let display;
+ function measure(){
+  // Use the original layout size. Transformed bounds would compound each adjustment.
+  const fit=Math.min(stage.clientWidth*0.94/boardEl.offsetWidth,
+                     stage.clientHeight*0.94/boardEl.offsetHeight);
+  if(!Number.isFinite(fit) || fit<=0)return;
+  boardEl.style.setProperty('--scale',String(fit*slider.valueAsNumber/100));
+  $('zoomValue').textContent=slider.value+'%';
+  slider.setAttribute('aria-valuetext',slider.value+'%');
+ }
+ function restore(onlyChanged=false){
+  const id=['tennisboard.zoom',screen.width,screen.height,screen.availLeft??0,screen.availTop??0].join(':');
+  if(onlyChanged===true && id===display)return;
+  if(id!==display){
+   display=id;
+   let saved;
+   try{saved=Number(localStorage.getItem(id))}catch{}
+   slider.value=saved>=50 && saved<=150?saved:100;
+  }
+  measure();
+ }
+ slider.oninput=()=>{
+  measure();
+  try{localStorage.setItem(display,slider.value)}catch{}
+ };
+ $('fit').onclick=()=>{slider.value=100;slider.oninput()};
+ const observer=new ResizeObserver(restore);
+ observer.observe(stage);
+ observer.observe(boardEl);
+ window.addEventListener('resize',restore);
+ document.addEventListener('fullscreenchange',restore);
+ // Moving an unchanged window between displays may not emit a resize event.
+ setInterval(()=>restore(true),1000);
+ restore();
+}
+if(key)connectPanel();else setupAudience();
 poll();
