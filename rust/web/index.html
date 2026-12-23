@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Tennisboard · Live</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="33" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M2 17Q23 20 22 1M18 39Q17 20 38 23" fill="none" stroke="#102521" stroke-width="3"/></svg>Tennisboard</div>
+<nav><span id="status" role="status">…</span><button id="lang">EN</button><button id="full" aria-label="Fullscreen">⛶</button></nav></header>
+<main>
+<div class="tools control"><button id="setup" data-t="setup"></button><button id="pair" data-t="pair"></button><a id="projection" href="/" target="_blank" rel="noopener" data-t="projection"></a></div>
+<section>
+<div class="event"><img id="club" hidden alt=""><div><small id="court"></small><h1 id="title"></h1></div><strong id="timer"></strong></div>
+<div class="grid head"><span id="format"></span><span data-t="sets"></span><span data-t="games"></span><span data-t="points"></span></div>
+<div id="rows" aria-live="polite"></div>
+<footer><div id="past"></div><b id="alert"></b><img id="sponsor" hidden alt=""></footer>
+</section>
+<div class="control">
+<div class="bar"><button id="undo" data-t="undo"></button><button id="correct" data-t="correct"></button><button id="new" data-t="new"></button></div>
+<div class="bar clocks"><small data-t="clock"></small><button data-s="25">25s</button><button data-s="60">60s</button><button data-s="90">90s</button><button data-s="120">120s</button><button data-s="0" data-t="stop"></button></div>
+<div class="bar"><small data-t="flash"></small><button data-label="set" data-t="set"></button><button data-label="match" data-t="match"></button></div>
+</div>
+</main>
+<dialog id="dialog"><button id="close" aria-label="Close">×</button><h2 id="heading"></h2>
+<form id="form">
+<label data-t="event"></label><input id="event" required maxlength="80">
+<label data-t="court"></label><input id="venue" required maxlength="24">
+<div id="players"></div>
+<div id="rules"><label data-t="serve"></label><select id="first"><option>1</option><option>2</option></select>
+<label><input type="checkbox" id="noAd"> No-Ad</label><label><input type="checkbox" id="super"> Match tie-break (10)</label></div>
+<div id="logos"></div><button class="primary" data-t="save"></button></form>
+<div id="links"></div><div id="fix"></div></dialog>
+<div id="message" role="alert" hidden></div>
+</body></html>
